@@ -82,7 +82,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
       {/* Top Banner / Explainer */}
       <div className="p-4 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900/90 to-cyan-950/20 border border-neutral-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-bold block mb-1">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 font-medium block mb-1">
             Job Description Analyzer & Truthful Match Engine
           </span>
           <p className="text-xs text-neutral-300 font-sans">
@@ -109,7 +109,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
             className="p-4 rounded-2xl bg-neutral-900/70 border border-neutral-800 overflow-hidden font-mono text-xs flex flex-col gap-3"
           >
             <div className="flex items-center justify-between">
-              <span className="font-bold text-white text-xs">
+              <span className="font-medium text-white text-xs">
                 Transparent Scoring Weight Allocations
               </span>
               <button
@@ -127,7 +127,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
               <div>
                 <div className="flex justify-between text-[11px] text-neutral-400 mb-1">
                   <span>Core Skills</span>
-                  <span className="text-white font-bold">{weights.coreSkills}%</span>
+                  <span className="text-white font-medium">{weights.coreSkills}%</span>
                 </div>
                 <input
                   type="range"
@@ -142,7 +142,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
               <div>
                 <div className="flex justify-between text-[11px] text-neutral-400 mb-1">
                   <span>Projects Evidence</span>
-                  <span className="text-white font-bold">{weights.projectEvidence}%</span>
+                  <span className="text-white font-medium">{weights.projectEvidence}%</span>
                 </div>
                 <input
                   type="range"
@@ -157,7 +157,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
               <div>
                 <div className="flex justify-between text-[11px] text-neutral-400 mb-1">
                   <span>Backend & APIs</span>
-                  <span className="text-white font-bold">{weights.backendApi}%</span>
+                  <span className="text-white font-medium">{weights.backendApi}%</span>
                 </div>
                 <input
                   type="range"
@@ -172,7 +172,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
               <div>
                 <div className="flex justify-between text-[11px] text-neutral-400 mb-1">
                   <span>Cloud & DevOps</span>
-                  <span className="text-white font-bold">{weights.infrastructure}%</span>
+                  <span className="text-white font-medium">{weights.infrastructure}%</span>
                 </div>
                 <input
                   type="range"
@@ -187,7 +187,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
               <div>
                 <div className="flex justify-between text-[11px] text-neutral-400 mb-1">
                   <span>Preferred Skills</span>
-                  <span className="text-white font-bold">{weights.preferredSkills}%</span>
+                  <span className="text-white font-medium">{weights.preferredSkills}%</span>
                 </div>
                 <input
                   type="range"
@@ -206,7 +206,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
       {/* Input Section: Presets & Textarea */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider font-semibold">
+          <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider font-medium">
             Paste Job Posting or Try a 1-Click Preset:
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -235,7 +235,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
             <button
               onClick={() => handleRunAnalysis()}
               disabled={isAnalyzing || !jobDescription.trim()}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-neutral-950 font-mono font-bold text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-neutral-950 font-mono font-medium text-xs flex items-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50"
             >
               {isAnalyzing ? (
                 <>
@@ -260,7 +260,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Left: Overall Score Card */}
             <div className="lg:col-span-4 p-5 rounded-2xl bg-neutral-900/80 border border-neutral-800 flex flex-col items-center justify-center text-center gap-2 shadow-xl">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-medium">
                 Overall Resume Match Score
               </span>
 
@@ -272,12 +272,12 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                 <span className="text-3xl font-extrabold font-mono">
                   {analysisResult.overallScore}
                 </span>
-                <span className="text-[10px] font-mono font-bold text-neutral-400 uppercase">
+                <span className="text-[10px] font-mono font-medium text-neutral-400 uppercase">
                   / 100
                 </span>
               </div>
 
-              <div className="text-xs font-mono font-bold text-white">
+              <div className="text-xs font-mono font-medium text-white">
                 {analysisResult.overallScore >= 85
                   ? 'Strong Match • Deeply Evidenced'
                   : analysisResult.overallScore >= 70
@@ -292,7 +292,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
 
             {/* Right: Weighted Category Breakdown */}
             <div className="lg:col-span-8 p-5 rounded-2xl bg-neutral-900/60 border border-neutral-800 flex flex-col gap-3">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-300 font-semibold">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-300 font-medium">
                 Category-by-Category Weighted Breakdown
               </h4>
 
@@ -334,7 +334,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                 onClick={() => setRequirementTab('matched')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                   requirementTab === 'matched'
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -350,7 +350,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                 onClick={() => setRequirementTab('weak')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                   requirementTab === 'weak'
-                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -364,7 +364,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                 onClick={() => setRequirementTab('missing')}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
                   requirementTab === 'missing'
-                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold'
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 font-medium'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -388,7 +388,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />
-                          <span className="text-xs font-bold text-white font-mono">
+                          <span className="text-xs font-medium text-white font-mono">
                             {req.skill}
                           </span>
                         </div>
@@ -426,7 +426,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                     >
                       <div className="flex items-center gap-2">
                         <HelpCircle size={14} className="text-amber-400 shrink-0" />
-                        <span className="text-xs font-bold text-white font-mono">
+                        <span className="text-xs font-medium text-white font-mono">
                           {skill}
                         </span>
                       </div>
@@ -451,7 +451,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                     >
                       <div className="flex items-center gap-2">
                         <XCircle size={14} className="text-rose-400 shrink-0" />
-                        <span className="text-xs font-bold text-rose-200 font-mono">
+                        <span className="text-xs font-medium text-rose-200 font-mono">
                           {skill}
                         </span>
                       </div>
@@ -471,7 +471,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
 
           {/* Section D: Recommended Projects */}
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-3">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-medium mb-3">
               Top Recommended Projects for this Role
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -482,10 +482,10 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold text-white font-mono">
+                      <span className="text-xs font-medium text-white font-mono">
                         {rec.project.title}
                       </span>
-                      <span className="text-[10px] font-mono text-cyan-400 font-bold">
+                      <span className="text-[10px] font-mono text-cyan-400 font-medium">
                         Rank #{idx + 1}
                       </span>
                     </div>
@@ -496,7 +496,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                       {rec.matchedKeywords.map(kw => (
                         <span
                           key={kw}
-                          className="px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 text-[9px] font-mono border border-cyan-500/30 font-semibold"
+                          className="px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 text-[9px] font-mono border border-cyan-500/30 font-medium"
                         >
                           {kw}
                         </span>
@@ -536,7 +536,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
           {/* Section E: Truthful Resume Improvement Suggestions */}
           {analysisResult.suggestions.length > 0 && (
             <div>
-              <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-3 flex items-center gap-2">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-medium mb-3 flex items-center gap-2">
                 <Lightbulb size={14} className="text-amber-400" />
                 <span>Truthful Resume Bullet Improvement Suggestions</span>
               </h4>
@@ -548,7 +548,7 @@ export const ResumeJobMatchModal: React.FC<ResumeJobMatchModalProps> = ({
                     className="p-4 rounded-xl bg-neutral-900/50 border border-neutral-800 flex flex-col gap-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-amber-300 font-mono">
+                      <span className="text-xs font-medium text-amber-300 font-mono">
                         {sug.targetSection}
                       </span>
                       <span className="text-[10px] text-neutral-500 font-mono">

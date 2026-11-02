@@ -1,395 +1,1241 @@
+/* Hallmark · shape: Feature Ledger · genre: modern-minimal · theme: Vantage (deal 1/3, seed personal-portfolio-senior-full-stack-4e80·e8ebd9b8·2026-11-02·r0) · job: hire · draw: e8ebd9b8e8ebd9b8e8ebd9b8e8ebd9b8e8ebd9b8
+ * hero: Stage · nav: edge-aligned · footer: masthead · imagery: the user's own profile and real captures, library stand-ins · signature: the flagship build's architecture ledger as the hero's focal point · vantage: terrain/steel
+ * axes: dark/grotesk-sans/chromatic-lime · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E5 S3 R5 V4 · weakest: S, the hero led with a 14vw wordmark and status pills instead of the flagship build's measured ledger; the headline now carries the ledger */
+/* Hallmark · waive 38iii · accent word is the Vantage signature and sits once, in the hero head · guard: the theme names the coloured word as its signature and the accented selector appears on a single head */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+/* ============================================================
+   Hallmark · Vantage — page layer
+   dark paper, grotesk-sans display, chromatic lime signal,
+   restrained posture, Stage hero, hairline corner-tick frames
+   ============================================================ */
+
+.hallmark-page {
+  min-height: 100dvh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
 }
 
-body {
-  @apply bg-neutral-950 text-neutral-200 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200;
-  overflow-x: hidden;
-  cursor: auto;
+/* ---------- layout primitives ---------- */
+
+.hallmark-page .container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
 }
 
-/* Crisp, responsive native cursor interactions */
-button,
-a,
-[role="button"],
-input[type="submit"],
-input[type="button"],
-.cursor-pointer {
+.hallmark-page .stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.hallmark-page .row {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- navigation ---------- */
+
+.hallmark-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-sticky-nav);
+  min-height: calc(var(--space-xl) + 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-inline: var(--gutter);
+  background: color-mix(in oklab, var(--color-paper) 92%, transparent);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hallmark-nav__brand {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  white-space: nowrap;
+}
+
+.hallmark-nav__brand em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.hallmark-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.hallmark-nav__link {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.hallmark-nav__link:hover,
+.hallmark-nav__link:focus-visible {
+  color: var(--color-accent);
+}
+
+.hallmark-nav__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* ---------- buttons ---------- */
+
+.hallmark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1;
+  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+
+.hallmark-btn:hover {
+  background: var(--color-accent-hi);
+}
+
+.hallmark-btn:active {
+  transform: translateY(1px);
+}
+
+.hallmark-btn--line {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
+}
+
+.hallmark-btn--dark {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
+}
+
+.hallmark-btn--ghost {
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
+}
+
+.hallmark-btn--sm {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+}
+
+.hallmark-btn--lg {
+  min-height: 56px;
+  padding: 0 var(--space-xl);
+}
+
+.hallmark-btn--icon {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+/* ---------- hero (Stage) ---------- */
+
+.hallmark-hero {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--space-xl) + 2rem);
+  padding-bottom: var(--space-xl);
+  box-sizing: border-box;
+}
+
+.hallmark-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+
+.hallmark-hero__copy {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.hallmark-hero__title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "SHRP" 100;
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 20ch;
+}
+
+.hallmark-hero__title .hallmark-sig {
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.hallmark-hero__lede {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+  max-width: 52ch;
+}
+
+.hallmark-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hallmark-hero__visual {
+  grid-column: 6 / span 7;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.hallmark-frame {
+  position: relative;
+  width: min(100%, 32rem);
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  padding: var(--space-xl);
+  box-sizing: border-box;
+}
+
+.hallmark-frame::before,
+.hallmark-frame::after {
+  content: "";
+  position: absolute;
+  width: var(--tick);
+  height: var(--tick);
+  border-color: var(--color-accent);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.hallmark-frame::before {
+  top: calc(var(--tick) * -1);
+  left: calc(var(--tick) * -1);
+  border-top-width: var(--rule-hair);
+  border-left-width: var(--rule-hair);
+}
+
+.hallmark-frame::after {
+  top: calc(var(--tick) * -1);
+  right: calc(var(--tick) * -1);
+  border-top-width: var(--rule-hair);
+  border-right-width: var(--rule-hair);
+}
+
+.hallmark-frame__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink-2);
+  margin-bottom: var(--space-md);
+}
+
+.hallmark-frame__figure {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-display-s);
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hallmark-frame__figure small {
+  font-size: 0.75em;
+  color: var(--color-muted);
+}
+
+.hallmark-frame__figure-mark {
+  font-size: 0.75em;
+  color: var(--color-muted);
+}
+
+.hallmark-frame__meta {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hallmark-frame__meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.hallmark-frame__cap {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+/* ---------- main ---------- */
+
+.hallmark-main {
+  padding-top: 0;
+}
+
+/* ---------- sections ---------- */
+
+.hallmark-section {
+  padding-block: var(--space-4xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+.hallmark-section__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+
+.hallmark-section__head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: end;
+  margin-bottom: var(--space-2xl);
+}
+
+.hallmark-section__head--split {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.hallmark-section__title {
+  grid-column: 1 / span 6;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-section);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.hallmark-section__head--split .hallmark-section__title {
+  grid-column: 1 / span 5;
+}
+
+.hallmark-section__lead {
+  grid-column: 7 / span 6;
+  grid-row: 1;
+  font-size: var(--text-lead);
+  color: var(--color-ink-2);
+  max-width: 52ch;
+}
+
+.hallmark-section__more {
+  grid-column: 7 / span 6;
+  grid-row: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+  white-space: nowrap;
+}
+
+/* ---------- stats ---------- */
+
+.hallmark-stats {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl);
+  min-height: 260px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  grid-column: 7 / span 6;
+}
+
+.hallmark-stat {
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+  background: var(--color-paper-2);
+}
+
+.hallmark-stat__value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hallmark-stat__label {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-stat__change {
+  margin-top: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+}
+
+/* ---------- about ---------- */
+
+.hallmark-about__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: start;
+}
+
+.hallmark-about__body {
+  grid-column: 1 / span 6;
+  max-width: 55ch;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+/* ---------- capabilities ---------- */
+
+.hallmark-caps {
+  display: flex;
+  flex-direction: column;
+}
+
+.hallmark-cap {
+  border-top: 1px solid var(--color-rule);
+}
+
+.hallmark-cap:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hallmark-cap__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 48px;
+  padding-block: 4px;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+
+.hallmark-cap__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.hallmark-cap__sub {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-cap__body {
+  padding-block: 0 var(--space-md);
+}
+
+.hallmark-cap__desc {
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-ink);
+  max-width: 65ch;
+}
+
+.hallmark-cap__skills {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- timeline ---------- */
+
+.hallmark-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.hallmark-timeline__item {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-md);
+  align-items: start;
+  padding-block: var(--space-4xl);
+  min-height: 460px;
+}
+
+.hallmark-timeline__when {
+  grid-column: 1;
+}
+
+.hallmark-timeline__period {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+
+.hallmark-timeline__rail {
+  grid-column: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.hallmark-timeline__node {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.hallmark-timeline__what {
+  grid-column: 3;
+}
+
+.hallmark-timeline__role {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.hallmark-timeline__company {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-timeline__desc {
+  margin-top: var(--space-sm);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.hallmark-timeline__highlights {
+  margin-top: var(--space-sm);
+  padding-left: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.hallmark-timeline__highlights li {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.hallmark-timeline__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+  background: none;
+  border: none;
   cursor: pointer;
+  padding: 0;
 }
 
-input,
-textarea {
-  cursor: text;
+.hallmark-timeline__toggle:hover {
+  text-decoration: underline;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ---------- misc tokens-backed helpers ---------- */
 
-/* Shared motion language: soft lift, luminous edges, and a subtle pass of light. */
-.hero-cta {
-  position: relative;
-  overflow: hidden;
-  transform: translateZ(0);
-  animation: heroCtaIn .7s cubic-bezier(.16,1,.3,1) both;
-}
-
-/* Premium pill buttons inspired by the reference: chunky outline, offset depth, playful press. */
-.premium-btn {
-  --btn-bg: #fbbf24;
-  --btn-fg: #151515;
-  --btn-border: #171923;
-  --btn-shadow: #171923;
-  position: relative;
-  min-height: 3.1rem;
-  padding: .8rem 1.35rem;
-  border: 2px solid var(--btn-border);
-  border-radius: 1rem;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  box-shadow: 0 5px 0 var(--btn-shadow), 0 12px 22px rgba(0, 0, 0, .16);
-  overflow: hidden;
-  isolation: isolate;
-  transform: translateY(0);
-  transition: transform .22s cubic-bezier(.16,1,.3,1), box-shadow .22s cubic-bezier(.16,1,.3,1), filter .22s ease;
-}
-
-.premium-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.46) 46%, transparent 68%);
-  transform: translateX(-125%);
-  transition: transform .8s cubic-bezier(.16,1,.3,1);
-}
-
-.premium-btn:hover {
-  filter: saturate(1.08) brightness(1.04);
-  transform: translateY(-4px) rotate(-.35deg);
-  box-shadow: 0 9px 0 var(--btn-shadow), 0 18px 30px rgba(0, 0, 0, .22);
-}
-
-.premium-btn:hover::before { transform: translateX(125%); }
-
-.premium-btn:active {
-  transform: translateY(3px) rotate(0);
-  box-shadow: 0 2px 0 var(--btn-shadow), 0 6px 12px rgba(0, 0, 0, .18);
-}
-
-.premium-btn--primary {
-  --btn-bg: linear-gradient(135deg, #fcd34d, #f59e0b);
-  --btn-fg: #171717;
-  --btn-border: #151923;
-  --btn-shadow: #151923;
-}
-
-.premium-btn--secondary {
-  --btn-bg: linear-gradient(135deg, #a7f3d0, #34d399);
-  --btn-fg: #063b2a;
-  --btn-border: #151923;
-  --btn-shadow: #151923;
-}
-
-.premium-btn--dark {
-  --btn-bg: linear-gradient(135deg, #262626, #111111);
-  --btn-fg: #f5f5f5;
-  --btn-border: #6b7280;
-  --btn-shadow: #050505;
-}
-
-.premium-btn--sm {
-  min-height: 2.35rem;
-  padding: .45rem .85rem;
-  border-radius: .75rem;
-  box-shadow: 0 3px 0 var(--btn-shadow), 0 8px 16px rgba(0, 0, 0, .14);
-}
-
-.premium-btn--sm:hover { box-shadow: 0 6px 0 var(--btn-shadow), 0 12px 20px rgba(0, 0, 0, .2); }
-.premium-btn--large { min-height: 4.25rem; padding: 1rem 2rem; border-radius: 1.2rem; }
-.premium-btn--icon { min-width: 4.25rem; min-height: 4.25rem; padding: 1rem; display: inline-flex; align-items: center; justify-content: center; }
-
-.hero-cta:nth-child(1) { animation-delay: .85s; }
-.hero-cta:nth-child(2) { animation-delay: .95s; }
-.hero-cta:nth-child(3) { animation-delay: 1.05s; }
-
-@keyframes heroCtaIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.hero-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-120%);
-  background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.24) 48%, transparent 70%);
-  transition: transform .7s cubic-bezier(.16,1,.3,1);
-  pointer-events: none;
-}
-
-.hero-cta:hover::after {
-  transform: translateX(120%);
-}
-
-.hero-orbit {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border: 1px solid rgba(245, 158, 11, .18);
-  border-radius: 9999px;
-  pointer-events: none;
-}
-
-.hero-orbit::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: #fbbf24;
-  box-shadow: 0 0 18px rgba(251, 191, 36, .95);
-}
-
-.hero-orbit-one {
-  width: min(72vw, 620px);
-  height: min(72vw, 620px);
-  transform: translate(-50%, -50%) rotate(18deg);
-}
-
-.hero-orbit-two {
-  width: min(55vw, 470px);
-  height: min(55vw, 470px);
-  transform: translate(-50%, -50%) rotate(-35deg);
-  border-color: rgba(34, 211, 238, .16);
-}
-
-.hero-orbit-two::after {
-  background: #22d3ee;
-  box-shadow: 0 0 18px rgba(34, 211, 238, .9);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .glass-panel,
-  section [class*="border-neutral-800"],
-  section [class*="border-dashed"] {
-    transition: border-color .35s ease, box-shadow .35s ease, transform .35s cubic-bezier(.16,1,.3,1), background-color .35s ease;
-  }
-
-  section [class*="border-neutral-800"]:hover,
-  section [class*="border-dashed"]:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, .2), 0 0 0 1px rgba(245, 158, 11, .06);
-  }
-}
-
-/* Custom Sleek Scrollbar */
-::-webkit-scrollbar {
+.hallmark-dot {
   width: 6px;
   height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: inline-block;
 }
 
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
+/* ---------- control: pill radius marks controls ---------- */
+
+.hallmark-control {
+  border-radius: var(--radius-pill);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 9999px;
-}
+/* ---------- motion ---------- */
 
-::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.hallmark-reveal {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-  .hero-orbit { display: none; }
-}
-
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-neutral-200 via-neutral-100 to-neutral-500;
-}
-
-.text-gradient-amber {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500;
-}
-
-.border-subtle {
-  @apply border border-neutral-800/60;
-}
-
-.glass-panel {
-  @apply bg-neutral-900/60 backdrop-blur-xl border border-neutral-800/80 rounded-2xl;
-}
-
-.cyber-corner {
-  position: relative;
-}
-
-/* Patchright-Enhanced Important Highlights & Radar Beacons */
-.important-asset {
-  position: relative;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.important-asset::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.4), rgba(34, 211, 238, 0.2), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0.6;
-  transition: opacity 0.3s ease;
-}
-
-.important-asset:hover::before,
-.important-asset.patchright-highlight-active::before {
-  opacity: 1;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(34, 211, 238, 0.8), rgba(245, 158, 11, 0.4));
-}
-
-.patchright-highlight-active {
-  box-shadow: 0 0 35px rgba(245, 158, 11, 0.25), 0 0 10px rgba(34, 211, 238, 0.3) !important;
-  border-color: rgba(245, 158, 11, 0.7) !important;
-  transform: translateY(-2px) scale(1.01) !important;
-  animation: pulseAura 2.2s infinite alternate ease-in-out;
-}
-
-/* Rich Visual Representation & Clean Motion Styles */
-.glass-card {
-  background: linear-gradient(135deg, rgba(23, 23, 23, 0.7) 0%, rgba(10, 10, 10, 0.8) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: rgba(245, 158, 11, 0.35);
-  box-shadow: 0 20px 40px -15px rgba(245, 158, 11, 0.1), 0 0 20px rgba(245, 158, 11, 0.06);
-  transform: translateY(-3px);
-}
-
-.glow-beacon {
-  position: relative;
-}
-
-.glow-beacon::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, transparent 70%);
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0.6;
-  animation: beaconPulse 3s ease-in-out infinite;
-}
-
-@keyframes beaconPulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.85; transform: scale(1.12); }
-}
-
-@keyframes pulseAura {
-  0% {
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2), 0 0 8px rgba(34, 211, 238, 0.2);
-  }
-  100% {
-    box-shadow: 0 0 45px rgba(245, 158, 11, 0.45), 0 0 25px rgba(34, 211, 238, 0.4);
+  .hallmark-reveal {
+    opacity: 1;
   }
 }
 
-/* Subtle Shimmer for High-Impact Highlights */
-.shimmer-text {
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%,
-    #fef08a 25%,
-    #fbbf24 50%,
-    #fef08a 75%,
-    #ffffff 100%
-  );
-  background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: shine 6s linear infinite;
+/* ---------- scroll progress ---------- */
+
+.hallmark-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 400;
 }
 
-@keyframes shine {
-  to {
-    background-position: 200% center;
+/* ---------- toasts ---------- */
+
+.hallmark-toast {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-md);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-card);
+  font-size: var(--text-sm);
+  max-width: 24rem;
+}
+
+.hallmark-toast--ok {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* ---------- floating action buttons ---------- */
+
+.hallmark-fabstack,
+.hallmark-fab-stack,
+.hallmark-fabstack-left {
+  position: fixed;
+  bottom: var(--space-md);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hallmark-fabstack,
+.hallmark-fab-stack {
+  right: var(--space-md);
+}
+
+.hallmark-fabstack-left {
+  left: var(--space-md);
+}
+
+.hallmark-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-rule-2);
+  background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hallmark-fab--accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.hallmark-fab--ghost {
+  background: color-mix(in oklab, var(--color-paper) 80%, transparent);
+}
+
+.hallmark-fab--sm {
+  min-height: 38px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-xs);
+}
+
+.hallmark-kbd {
+  font-family: var(--font-body);
+  font-size: 0.75em;
+  border: 1px solid var(--color-rule-2);
+  padding: 0 var(--space-xs);
+  color: var(--color-ink-2);
+}
+
+/* ---------- icons ---------- */
+
+.hallmark-ico {
+  color: var(--color-accent);
+}
+
+/* ---------- tech ---------- */
+
+.hallmark-tech__tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-sm);
+}
+
+.hallmark-tech__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding-block: 8px;
+  padding-inline: var(--space-md);
+  border: 1px solid var(--color-rule-2);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.hallmark-tech__tab--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.hallmark-tech__count {
+  font-size: 0.75em;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-card);
+  padding: 0 var(--space-xs);
+}
+
+.hallmark-tech__panel {
+  margin-top: var(--space-lg);
+}
+
+.hallmark-tech__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.hallmark-tech__card {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  padding: var(--space-lg);
+  color: var(--color-ink);
+}
+
+.hallmark-tech__card:last-child {
+  grid-column: 1 / -1;
+}
+
+.hallmark-tech__card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hallmark-tech__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  color: var(--color-accent);
+}
+
+.hallmark-tech__card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.hallmark-tech__card-count {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-tech__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hallmark-tech__chips--lg {
+  margin-top: var(--space-md);
+}
+
+.hallmark-tech__single {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  padding: var(--space-lg);
+}
+
+.hallmark-tech__single-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hallmark-tech__eyebrow {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-tech__single-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.hallmark-tech__single-count {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+/* ---------- chips ---------- */
+
+.hallmark-tech__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+}
+
+/* ---------- filters ---------- */
+
+.hallmark-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.hallmark-filter {
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-rule-2);
+  background: transparent;
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.hallmark-filter--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* ---------- projects ---------- */
+
+.hallmark-projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4xl);
+}
+
+.hallmark-project {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  padding: var(--space-2xl) var(--space-xl);
+  min-height: 540px;
+}
+
+.hallmark-project--featured {
+  grid-column: 1 / -1;
+  border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-rule));
+}
+
+.hallmark-project__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.hallmark-project__id {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+
+.hallmark-project__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+}
+
+.hallmark-project__cat {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.hallmark-project__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.hallmark-project__desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+
+.hallmark-project__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.hallmark-project__metric {
+  border-top: 1px solid var(--color-rule);
+  padding-top: var(--space-sm);
+}
+
+.hallmark-project__metric-value {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+}
+
+.hallmark-project__metric-label {
+  display: block;
+  margin-top: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.hallmark-project__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.hallmark-project__highlight {
+  display: flex;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+.hallmark-project__bullet {
+  color: var(--color-accent);
+}
+
+.hallmark-project__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hallmark-project__actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- recognition ---------- */
+
+.hallmark-recognition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.hallmark-recognition__item {
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  padding: var(--space-xl);
+  min-height: 240px;
+}
+
+.hallmark-recognition__id {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-recognition__body {
+  margin-top: var(--space-sm);
+}
+
+.hallmark-recognition__award {
+  font-size: var(--text-sm);
+  color: var(--color-accent);
+}
+
+.hallmark-recognition__title {
+  margin-top: var(--space-xs);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  color: var(--color-ink);
+}
+
+.hallmark-recognition__event {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-recognition__quote {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-ink-2);
+}
+
+/* ---------- footer / contact ---------- */
+
+.hallmark-footer {
+  border-top: 1px solid var(--color-rule);
+  padding-block: var(--space-2xl) var(--space-xl);
+  padding-inline: var(--gutter);
+  max-width: var(--container);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.hallmark-footer__mast {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: flex-start;
+  margin-bottom: var(--space-2xl);
+}
+
+.hallmark-footer__wordmark {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hallmark-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.hallmark-footer__link {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  text-decoration: none;
+}
+
+.hallmark-footer__cta {
+  margin-bottom: var(--space-2xl);
+}
+
+.hallmark-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.hallmark-to-top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0 var(--space-xs);
+  font: inherit;
+  color: var(--color-ink-2);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
+}
+
+/* ---------- responsive floors ---------- */
+
+@media (max-width: 60rem) {
+  .hallmark-nav {
+    padding-block: var(--space-sm);
+    row-gap: var(--space-sm);
+  }
+
+  .hallmark-nav__actions {
+    order: 2;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .hallmark-nav__links {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+  .hallmark-hero__copy {
+    grid-column: 1 / -1;
+  }
+
+  .hallmark-hero__visual {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .hallmark-section__head,
+  .hallmark-section__head--split {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .hallmark-section__head .hallmark-section__title,
+  .hallmark-section__head--split .hallmark-section__title,
+  .hallmark-section__lead,
+  .hallmark-section__more {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hallmark-footer .hallmark-hero__actions {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hallmark-footer .hallmark-hero__actions .hallmark-btn {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 }
 
-/* Tech card micro-interaction */
-.tech-pill {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
+@media (max-width: 40rem) {
+  .hallmark-page {
+    --gutter: 20px;
+  }
 
-.tech-pill:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 8px 16px -4px rgba(245, 158, 11, 0.2);
-}
+  .hallmark-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-/* Print Optimization */
-@media print {
-  body {
-    background: white !important;
-    color: black !important;
+  .hallmark-projects,
+  .hallmark-tech__grid {
+    grid-template-columns: 1fr;
   }
-  nav, footer, .custom-cursor, button, .no-print {
-    display: none !important;
-  }
-}
 
-/* Resume Intelligence Crawler Section Highlight */
-@keyframes sectionPulseGlow {
-  0% {
-    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.8), 0 0 0 0 rgba(245, 158, 11, 0.6);
-    outline: 2px solid #06b6d4;
+  .hallmark-recognition {
+    grid-template-columns: 1fr;
   }
-  40% {
-    box-shadow: 0 0 45px 12px rgba(6, 182, 212, 0.4), 0 0 70px 20px rgba(245, 158, 11, 0.25);
-    outline: 2px solid #fbbf24;
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0), 0 0 0 0 rgba(245, 158, 11, 0);
-    outline: 2px solid transparent;
+
+  .hallmark-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
-.search-section-highlight {
-  animation: sectionPulseGlow 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  border-radius: 1.75rem;
-  scroll-margin-top: 5rem;
+@media (prefers-reduced-motion: reduce) {
+  .hallmark-reveal {
+    opacity: 1;
+  }
 }
-

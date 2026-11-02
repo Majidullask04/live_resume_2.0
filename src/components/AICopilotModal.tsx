@@ -205,8 +205,8 @@ export const AICopilotModal: React.FC<AICopilotModalProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-white tracking-wide">Majid's AI Resume Copilot</h3>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <h3 className="text-sm font-medium text-white tracking-wide">Majid's AI Resume Copilot</h3>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30">
                       Live Q&A
                     </span>
                   </div>
@@ -297,7 +297,7 @@ export const AICopilotModal: React.FC<AICopilotModalProps> = ({
             <div className="px-4 py-2.5 border-t border-neutral-800/80 bg-neutral-950/40">
               <div className="flex items-center gap-1.5 mb-2">
                 <Terminal size={12} className="text-amber-500" />
-                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-semibold">Suggested Questions</span>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 font-medium">Suggested Questions</span>
               </div>
               <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
                 {PRESET_PROMPTS.map((prompt, i) => (
@@ -334,7 +334,7 @@ export const AICopilotModal: React.FC<AICopilotModalProps> = ({
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
-                className="px-4 py-3 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-neutral-950 font-bold rounded-xl flex items-center gap-1.5 transition-all text-xs font-mono shadow-md shadow-amber-500/10 active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+                className="px-4 py-3 bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-neutral-950 font-medium rounded-xl flex items-center gap-1.5 transition-all text-xs font-mono shadow-md shadow-amber-500/10 active:scale-95 cursor-pointer disabled:cursor-not-allowed"
               >
                 <span>Send</span>
                 <CornerDownLeft size={14} />

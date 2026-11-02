@@ -182,7 +182,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-display font-bold text-white tracking-tight text-base sm:text-lg">
+                  <h2 className="font-display font-medium text-white tracking-tight text-base sm:text-lg">
                     Resume Intelligence
                   </h2>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-500/40">
@@ -204,7 +204,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === 'crawler'
-                    ? 'bg-amber-500 text-neutral-950 font-bold shadow-md'
+                    ? 'bg-amber-500 text-neutral-950 font-medium shadow-md'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -219,7 +219,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === 'analysis'
-                    ? 'bg-cyan-500 text-neutral-950 font-bold shadow-md'
+                    ? 'bg-cyan-500 text-neutral-950 font-medium shadow-md'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -234,7 +234,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === 'job-match'
-                    ? 'bg-emerald-500 text-neutral-950 font-bold shadow-md'
+                    ? 'bg-emerald-500 text-neutral-950 font-medium shadow-md'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -249,7 +249,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === 'recruiter'
-                    ? 'bg-purple-500 text-white font-bold shadow-md'
+                    ? 'bg-purple-500 text-white font-medium shadow-md'
                     : 'text-neutral-400 hover:text-white'
                 }`}
               >
@@ -323,7 +323,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                       onClick={() => handleCategoryChange(cat)}
                       className={`px-3 py-1 rounded-lg transition-all cursor-pointer border ${
                         categoryFilter === cat
-                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold'
+                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 font-medium'
                           : 'bg-neutral-950 text-neutral-400 border-neutral-800 hover:text-white'
                       }`}
                     >
@@ -368,7 +368,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                     searchSummary.resultsBySection.map((group) => (
                       <div key={group.sectionName} className="flex flex-col gap-2">
                         <div className="flex items-center justify-between font-mono text-xs">
-                          <span className="text-amber-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
+                          <span className="text-amber-400 font-medium uppercase tracking-wider flex items-center gap-1.5">
                             <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                             {group.sectionName} ({group.matches.length})
                           </span>
@@ -393,7 +393,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                             >
                               <div>
                                 <div className="flex items-center justify-between mb-1">
-                                  <h4 className="text-xs font-bold text-white group-hover:text-amber-300 font-mono">
+                                  <h4 className="text-xs font-medium text-white group-hover:text-amber-300 font-mono">
                                     {match.item.title}
                                   </h4>
                                   <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800 font-mono">
@@ -423,7 +423,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                     query && (
                       <div className="p-8 rounded-2xl bg-neutral-950/40 border border-dashed border-neutral-800 text-center flex flex-col items-center gap-2">
                         <HelpCircle size={24} className="text-neutral-500" />
-                        <h4 className="text-xs font-mono font-bold text-neutral-300">
+                        <h4 className="text-xs font-mono font-medium text-neutral-300">
                           No matching evidence discovered for "{query}"
                         </h4>
                         <p className="text-xs text-neutral-500 max-w-sm">
@@ -456,7 +456,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
             {activeTab === 'recruiter' && (
               <div className="flex flex-col gap-5">
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900/90 to-purple-950/20 border border-neutral-800">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-purple-400 font-bold block mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-purple-400 font-medium block mb-1">
                     Recruiter Quick Intelligence Hub
                   </span>
                   <p className="text-xs text-neutral-300 font-sans">
@@ -494,10 +494,10 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                     {selectedFaq !== null && (
                       <div className="p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 flex flex-col gap-4 shadow-xl">
                         <div>
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400 font-bold">
+                          <span className="text-[10px] font-mono uppercase tracking-wider text-purple-400 font-medium">
                             Verified Recruiter Answer
                           </span>
-                          <h3 className="text-sm font-bold text-white font-mono mt-1">
+                          <h3 className="text-sm font-medium text-white font-mono mt-1">
                             {RECRUITER_FAQS[selectedFaq].question}
                           </h3>
                         </div>
@@ -507,7 +507,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                         </div>
 
                         <div>
-                          <span className="text-[10px] font-mono uppercase text-neutral-400 font-semibold block mb-2">
+                          <span className="text-[10px] font-mono uppercase text-neutral-400 font-medium block mb-2">
                             Key Supporting Projects:
                           </span>
                           <div className="flex flex-wrap gap-2">
@@ -527,7 +527,7 @@ export const ResumeIntelligenceModal: React.FC<ResumeIntelligenceModalProps> = (
                             href={RECRUITER_FAQS[selectedFaq].repoLink}
                             target="_blank"
                             rel="noreferrer"
-                            className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono font-semibold flex items-center gap-2 transition-all cursor-pointer"
+                            className="px-4 py-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono font-medium flex items-center gap-2 transition-all cursor-pointer"
                           >
                             <Github size={13} className="text-amber-400" />
                             <span>Inspect Code Repository</span>

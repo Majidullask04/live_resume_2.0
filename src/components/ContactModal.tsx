@@ -97,7 +97,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <Mail size={19} />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <h3 className="text-base sm:text-lg font-medium text-white tracking-tight">
                     Connect with Majidulla SK
                   </h3>
                   <p className="text-[11px] text-neutral-400 font-mono">
@@ -124,10 +124,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     <PhoneCall size={18} />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-medium block">
                       Direct Phone / WhatsApp
                     </span>
-                    <span className="text-white font-mono text-sm font-bold">
+                    <span className="text-white font-mono text-sm font-medium">
                       {DATA.phone}
                     </span>
                   </div>
@@ -144,7 +144,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
                   <a
                     href={`tel:${DATA.phoneRaw}`}
-                    className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm"
+                    className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-medium text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm"
                   >
                     <Phone size={13} />
                     <span>Call</span>
@@ -154,7 +154,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     href={`https://wa.me/91${DATA.phoneRaw}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm"
+                    className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs font-mono flex items-center gap-1.5 transition-all shadow-sm"
                   >
                     <MessageSquare size={13} />
                     <span>WhatsApp</span>
@@ -164,7 +164,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
               {/* Inquiry Type Selector */}
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-2">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-medium mb-2">
                   Inquiry Purpose
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -178,7 +178,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       }}
                       className={`px-3 py-2.5 rounded-xl text-left text-xs font-mono transition-all border cursor-pointer ${
                         roleType === opt
-                          ? "bg-amber-500/15 border-amber-500 text-amber-300 font-bold shadow-sm shadow-amber-500/10"
+                          ? "bg-amber-500/15 border-amber-500 text-amber-300 font-medium shadow-sm shadow-amber-500/10"
                           : "bg-neutral-950/40 border-neutral-800 text-neutral-400 hover:text-white hover:border-neutral-700"
                       }`}
                     >
@@ -191,7 +191,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               {/* Sender Details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-1">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-medium mb-1">
                     Your Name
                   </label>
                   <input
@@ -203,7 +203,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-1">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-medium mb-1">
                     Company / Organization
                   </label>
                   <input
@@ -218,7 +218,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
               {/* Message Details */}
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-1">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400 font-medium mb-1">
                   Brief Note / Opportunity Scope
                 </label>
                 <textarea
@@ -274,7 +274,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <a
                   href={mailtoLink}
                   onClick={() => sound.playPop()}
-                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-xl text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-amber-500/20 active:scale-95"
+                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-medium rounded-xl text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-amber-500/20 active:scale-95"
                 >
                   <Send size={14} />
                   <span>Send Email</span>

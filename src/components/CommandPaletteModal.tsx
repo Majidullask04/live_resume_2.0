@@ -163,7 +163,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               
               {/* Quick Actions */}
               <div>
-                <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-semibold">
+                <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-medium">
                   Quick Triggers
                 </div>
                 <div className="space-y-1">
@@ -195,7 +195,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               {/* Sections Navigation */}
               {query === '' && (
                 <div>
-                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-semibold">
+                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-medium">
                     Page Navigation
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -223,7 +223,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               {/* Matching Projects */}
               {query !== '' && filteredProjects.length > 0 && (
                 <div>
-                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-semibold">
+                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-medium">
                     Projects ({filteredProjects.length})
                   </div>
                   <div className="space-y-1.5">
@@ -238,7 +238,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                         className="p-3 rounded-2xl bg-neutral-950/50 hover:bg-neutral-800/80 border border-neutral-800/60 hover:border-amber-500/40 cursor-pointer transition-all flex flex-col gap-1"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-white text-xs">{p.title}</span>
+                          <span className="font-medium text-white text-xs">{p.title}</span>
                           <span className="text-[10px] font-mono text-amber-400">{p.category}</span>
                         </div>
                         <p className="text-[11px] text-neutral-400 line-clamp-1">{p.description}</p>
@@ -251,7 +251,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               {/* Matching Skills */}
               {query !== '' && filteredSkills.length > 0 && (
                 <div>
-                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-semibold">
+                  <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest text-neutral-500 font-medium">
                     Skills & Technologies ({filteredSkills.length})
                   </div>
                   <div className="flex flex-wrap gap-1.5 px-3">
@@ -271,7 +271,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
 
             {/* Footer */}
             <div className="px-4 py-2.5 bg-neutral-950 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-              <span>Use <kbd className="text-neutral-400 font-semibold">↑</kbd> <kbd className="text-neutral-400 font-semibold">↓</kbd> to navigate</span>
+              <span>Use <kbd className="text-neutral-400 font-medium">↑</kbd> <kbd className="text-neutral-400 font-medium">↓</kbd> to navigate</span>
               <span className="text-amber-500/80">Majidulla SK ({DATA.phone})</span>
             </div>
           </motion.div>

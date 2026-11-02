@@ -64,7 +64,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'skills'
-                ? 'bg-amber-500 text-neutral-950 font-bold shadow-md'
+                ? 'bg-amber-500 text-neutral-950 font-medium shadow-md'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
@@ -79,7 +79,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'graph'
-                ? 'bg-cyan-500 text-neutral-950 font-bold shadow-md'
+                ? 'bg-cyan-500 text-neutral-950 font-medium shadow-md'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
@@ -94,7 +94,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
             }}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === 'summary'
-                ? 'bg-emerald-500 text-neutral-950 font-bold shadow-md'
+                ? 'bg-emerald-500 text-neutral-950 font-medium shadow-md'
                 : 'text-neutral-400 hover:text-white'
             }`}
           >
@@ -119,7 +119,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                 onClick={() => setSelectedCategory('all')}
                 className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
                   selectedCategory === 'all'
-                    ? 'bg-neutral-800 text-white border-neutral-600 font-bold'
+                    ? 'bg-neutral-800 text-white border-neutral-600 font-medium'
                     : 'bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:text-white'
                 }`}
               >
@@ -131,7 +131,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer border ${
                     selectedCategory === cat.id
-                      ? `${cat.badgeColor} font-bold shadow-sm`
+                      ? `${cat.badgeColor} font-medium shadow-sm`
                       : 'bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:text-white'
                   }`}
                 >
@@ -155,7 +155,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                         className="w-2.5 h-2.5 rounded-full"
                         style={{ backgroundColor: category.color }}
                       />
-                      <h4 className="text-sm font-semibold text-white font-mono">
+                      <h4 className="text-sm font-medium text-white font-mono">
                         {category.title}
                       </h4>
                     </div>
@@ -208,14 +208,14 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
               <div className="p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 flex flex-col gap-4 sticky top-4 shadow-xl">
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-semibold">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-medium">
                       Skill Evidence Inspector
                     </span>
-                    <h3 className="text-lg font-bold text-white font-mono mt-1">
+                    <h3 className="text-lg font-medium text-white font-mono mt-1">
                       {selectedSkill.name}
                     </h3>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-medium">
                     {selectedSkill.level}
                   </span>
                 </div>
@@ -226,7 +226,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
 
                 {/* Supporting Projects */}
                 <div>
-                  <h5 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2 font-semibold">
+                  <h5 className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-2 font-medium">
                     Supporting Project Evidence ({supportingProjects.length})
                   </h5>
                   <div className="space-y-2.5">
@@ -236,7 +236,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                         className="p-3 rounded-xl bg-neutral-950/60 border border-neutral-800 hover:border-amber-500/40 transition-all group flex flex-col gap-2"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white group-hover:text-amber-300 font-mono">
+                          <span className="text-xs font-medium text-white group-hover:text-amber-300 font-mono">
                             {proj.title}
                           </span>
                           <span className="text-[10px] px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800 font-mono">
@@ -283,7 +283,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                       href={selectedSkill.repos[0]}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-full py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono font-medium flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <FolderGit2 size={13} className="text-amber-400" />
                       <span>Inspect Repository Implementation</span>
@@ -307,7 +307,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
             <span className="text-[11px]">
               Click any project or technology node below to inspect verified connections.
             </span>
-            <span className="text-[10px] text-cyan-400 font-bold hidden sm:inline">
+            <span className="text-[10px] text-cyan-400 font-medium hidden sm:inline">
               11 Projects • 35+ Verified Tools
             </span>
           </div>
@@ -329,7 +329,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-white text-xs">{p.title}</span>
+                    <span className="font-medium text-white text-xs">{p.title}</span>
                     <span className="text-[9px] px-1.5 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">
                       {p.category}
                     </span>
@@ -341,7 +341,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                         key={t}
                         className={`text-[9px] px-1.5 py-0.5 rounded ${
                           isSelected
-                            ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/30 font-semibold'
+                            ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/30 font-medium'
                             : 'bg-neutral-900 text-neutral-500'
                         }`}
                       >
@@ -371,10 +371,10 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-800 pb-2">
                       <div>
-                        <span className="text-[10px] font-mono uppercase text-cyan-400 font-bold">
+                        <span className="text-[10px] font-mono uppercase text-cyan-400 font-medium">
                           Selected Node Connection
                         </span>
-                        <h4 className="text-base font-bold text-white font-mono">
+                        <h4 className="text-base font-medium text-white font-mono">
                           {proj.title}
                         </h4>
                       </div>
@@ -409,7 +409,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                     </p>
 
                     <div>
-                      <span className="text-[10px] font-mono uppercase text-neutral-400 font-semibold block mb-1.5">
+                      <span className="text-[10px] font-mono uppercase text-neutral-400 font-medium block mb-1.5">
                         Verified Technology Connections ({proj.tools.length})
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -427,7 +427,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
 
                     {proj.securityControls && proj.securityControls.length > 0 && (
                       <div className="p-2.5 rounded-xl bg-neutral-950/70 border border-neutral-800 text-[11px] font-mono text-neutral-400">
-                        <span className="text-emerald-400 font-bold">Security Controls: </span>
+                        <span className="text-emerald-400 font-medium">Security Controls: </span>
                         {proj.securityControls.join(' • ')}
                       </div>
                     )}
@@ -443,17 +443,17 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
       {activeTab === 'summary' && (
         <div className="flex flex-col gap-6">
           <div className="p-4 rounded-2xl bg-gradient-to-r from-neutral-900 via-neutral-900/90 to-amber-950/20 border border-neutral-800">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block mb-1">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-medium block mb-1">
               Recruiter-Friendly Profile Synthesis
             </span>
-            <h3 className="text-lg font-bold text-white font-mono">
+            <h3 className="text-lg font-medium text-white font-mono">
               {RECRUITER_PROFILE_SUMMARY.headline}
             </h3>
           </div>
 
           {/* 4 Strongest Areas */}
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-semibold mb-3">
+            <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-medium mb-3">
               Strongest Technical Pillars
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -462,7 +462,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                   key={idx}
                   className="p-4 rounded-xl bg-neutral-900/50 border border-neutral-800/80 flex flex-col gap-2"
                 >
-                  <h5 className="text-xs font-bold text-white font-mono flex items-center gap-2">
+                  <h5 className="text-xs font-medium text-white font-mono flex items-center gap-2">
                     <Sparkles size={13} className="text-amber-400" />
                     <span>{area.area}</span>
                   </h5>
@@ -474,7 +474,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
                     {area.bestProjects.map(bp => (
                       <span
                         key={bp}
-                        className="px-2 py-0.5 rounded bg-neutral-800 text-amber-300 font-semibold"
+                        className="px-2 py-0.5 rounded bg-neutral-800 text-amber-300 font-medium"
                       >
                         {bp}
                       </span>
@@ -489,7 +489,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Demonstrated */}
             <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 flex flex-col gap-2.5">
-              <div className="flex items-center gap-2 text-emerald-400 font-mono font-bold text-xs">
+              <div className="flex items-center gap-2 text-emerald-400 font-mono font-medium text-xs">
                 <CheckCircle2 size={14} />
                 <span>Demonstrated Experience</span>
               </div>
@@ -508,7 +508,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
 
             {/* Claimed */}
             <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-500/30 flex flex-col gap-2.5">
-              <div className="flex items-center gap-2 text-cyan-400 font-mono font-bold text-xs">
+              <div className="flex items-center gap-2 text-cyan-400 font-mono font-medium text-xs">
                 <Cpu size={14} />
                 <span>Claimed Knowledge</span>
               </div>
@@ -527,7 +527,7 @@ export const ResumeSkillGraph: React.FC<ResumeSkillGraphProps> = ({
 
             {/* Inferred & Growth Areas */}
             <div className="p-4 rounded-xl bg-purple-950/20 border border-purple-500/30 flex flex-col gap-2.5">
-              <div className="flex items-center gap-2 text-purple-400 font-mono font-bold text-xs">
+              <div className="flex items-center gap-2 text-purple-400 font-mono font-medium text-xs">
                 <HelpCircle size={14} />
                 <span>Transparent Growth Areas</span>
               </div>

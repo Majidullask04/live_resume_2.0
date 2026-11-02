@@ -116,7 +116,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
                   <FileText size={18} />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <h3 className="text-base sm:text-lg font-medium text-white tracking-tight">
                     ATS Resume Viewer & Export
                   </h3>
                   <p className="text-[11px] text-neutral-400 font-mono">
@@ -135,7 +135,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all ${
                       activeTab === 'preview'
-                        ? 'bg-amber-500 text-neutral-950 font-bold'
+                        ? 'bg-amber-500 text-neutral-950 font-medium'
                         : 'text-neutral-400 hover:text-white'
                     }`}
                   >
@@ -149,7 +149,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-all ${
                       activeTab === 'markdown'
-                        ? 'bg-amber-500 text-neutral-950 font-bold'
+                        ? 'bg-amber-500 text-neutral-950 font-medium'
                         : 'text-neutral-400 hover:text-white'
                     }`}
                   >
@@ -173,7 +173,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
                 <div className="max-w-3xl mx-auto space-y-8 bg-neutral-900/40 p-6 sm:p-8 rounded-2xl border border-neutral-800/80 shadow-lg">
                   {/* Header */}
                   <div className="border-b border-neutral-800 pb-6">
-                    <h1 className="text-3xl font-bold text-white font-display mb-1">{DATA.name}</h1>
+                    <h1 className="text-3xl font-medium text-white font-display mb-1">{DATA.name}</h1>
                     <p className="text-amber-400 font-mono text-xs uppercase tracking-wider mb-3">{DATA.title}</p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-400 font-mono">
                       <span>{DATA.email}</span>
@@ -186,7 +186,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
 
                   {/* Summary */}
                   <div>
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold mb-2">Professional Profile</h2>
+                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-medium mb-2">Professional Profile</h2>
                     <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed whitespace-pre-line">
                       {DATA.about}
                     </p>
@@ -194,7 +194,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
 
                   {/* Core Technical Stack */}
                   <div>
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold mb-3">Technical Skills</h2>
+                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-medium mb-3">Technical Skills</h2>
                     <div className="space-y-2 text-xs">
                       {DATA.categorizedTechStack.map((cat, i) => (
                         <div key={i} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
@@ -207,12 +207,12 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
 
                   {/* Featured Projects */}
                   <div>
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold mb-4">Key Projects & Systems</h2>
+                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-medium mb-4">Key Projects & Systems</h2>
                     <div className="space-y-5">
                       {DATA.projects.slice(0, 4).map((proj) => (
                         <div key={proj.id} className="border-l-2 border-neutral-800 pl-4 space-y-1.5">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <span className="font-bold text-white text-sm">{proj.title}</span>
+                            <span className="font-medium text-white text-sm">{proj.title}</span>
                             <span className="text-[11px] font-mono text-amber-400">{proj.category}</span>
                           </div>
                           <p className="text-xs text-neutral-400 leading-relaxed">{proj.description}</p>
@@ -230,12 +230,12 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
 
                   {/* Experience */}
                   <div>
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold mb-4">Experience & Education</h2>
+                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-medium mb-4">Experience & Education</h2>
                     <div className="space-y-4">
                       {DATA.experience.map((exp, idx) => (
                         <div key={idx} className="border-l-2 border-neutral-800 pl-4 space-y-1">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                            <span className="font-bold text-white text-sm">{exp.role}</span>
+                            <span className="font-medium text-white text-sm">{exp.role}</span>
                             <span className="text-xs font-mono text-neutral-400">{exp.period}</span>
                           </div>
                           <p className="text-xs text-amber-400 font-mono">{exp.company}</p>
@@ -247,12 +247,12 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
 
                   {/* Certifications */}
                   <div>
-                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold mb-3">Certifications & Credentials</h2>
+                    <h2 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-medium mb-3">Certifications & Credentials</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                       {DATA.recognition.map((cert, idx) => (
                         <div key={idx} className="p-3 bg-neutral-950/60 rounded-xl border border-neutral-800/80">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="font-bold text-white text-xs">{cert.title}</span>
+                            <span className="font-medium text-white text-xs">{cert.title}</span>
                             <span className="text-[10px] font-mono text-amber-400">{cert.award}</span>
                           </div>
                           <p className="text-[11px] text-neutral-500 font-mono">{cert.event}</p>
@@ -287,7 +287,7 @@ ${DATA.recognition.map(r => `- **${r.title}** (${r.award}) — ${r.event}: ${r.q
 
                 <button
                   onClick={handlePrint}
-                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded-xl text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
+                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-medium rounded-xl text-xs font-mono uppercase tracking-wider flex items-center gap-2 transition-all shadow-md shadow-amber-500/20 active:scale-95 cursor-pointer"
                 >
                   <Printer size={14} />
                   <span>Print / Save PDF</span>

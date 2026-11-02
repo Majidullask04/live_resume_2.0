@@ -144,7 +144,7 @@ export const ResumeCrawlerVisualizer: React.FC<ResumeCrawlerVisualizerProps> = (
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-cyan-400 text-[11px]">
             <Radio size={12} className={query ? "animate-pulse text-cyan-400" : "text-neutral-500"} />
-            <span className="font-bold uppercase tracking-wider">Crawler Node 2.0</span>
+            <span className="font-medium uppercase tracking-wider">Crawler Node 2.0</span>
           </div>
 
           <span className="text-neutral-400 text-[11px] truncate max-w-[200px] sm:max-w-xs">
@@ -155,7 +155,7 @@ export const ResumeCrawlerVisualizer: React.FC<ResumeCrawlerVisualizerProps> = (
         <div className="flex items-center gap-3">
           {totalMatches > 0 && (
             <div className="flex items-center gap-2 text-[11px]">
-              <span className="px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-500/40 font-bold">
+              <span className="px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-500/40 font-medium">
                 {totalMatches} match{totalMatches > 1 ? 'es' : ''}
               </span>
               <span className="px-2 py-0.5 rounded bg-neutral-800 text-neutral-300 border border-neutral-700">
@@ -304,7 +304,7 @@ export const ResumeCrawlerVisualizer: React.FC<ResumeCrawlerVisualizerProps> = (
                 <text
                   y="-22"
                   textAnchor="middle"
-                  className="text-[11px] font-mono font-bold fill-neutral-300 group-hover:fill-amber-400 transition-colors"
+                  className="text-[11px] font-mono font-medium fill-neutral-300 group-hover:fill-amber-400 transition-colors"
                 >
                   {node.name}
                 </text>
@@ -382,7 +382,7 @@ export const ResumeCrawlerVisualizer: React.FC<ResumeCrawlerVisualizerProps> = (
                 <text
                   textAnchor="middle"
                   y="2"
-                  className="text-[8px] font-mono font-bold fill-cyan-300 uppercase tracking-wider"
+                  className="text-[8px] font-mono font-medium fill-cyan-300 uppercase tracking-wider"
                 >
                   CRAWLING
                 </text>
@@ -414,7 +414,7 @@ export const ResumeCrawlerVisualizer: React.FC<ResumeCrawlerVisualizerProps> = (
             >
               <span>{node.name}</span>
               {hasMatch && (
-                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">
+                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-medium">
                   {matchCount}
                 </span>
               )}

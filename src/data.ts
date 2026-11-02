@@ -41,11 +41,7 @@ export const DATA = {
   yearsOfExperience: "2+ Years Hands-on",
   githubUsername: "Majidullask04",
   bio: "AI Engineer | LLMs • RAG • AI Agents • FastAPI | DevOps • CI/CD • Kubernetes • Open Source",
-  about: `I am an AI Full-Stack Engineer and Cloud DevSecOps Specialist with deep engineering focus across the entire software delivery lifecycle.
-
-I build resilient full-stack applications with Node.js, Express, React, TypeScript, and MongoDB, integrate modern AI/ML inference pipelines, and architect automated, zero-trust cloud infrastructure on AWS and Kubernetes.
-
-From automating multi-stage CI/CD pipelines with SonarQube, Trivy, and Gitleaks to orchestrating microservices on Kubernetes with Istio Service Mesh, I ensure every system is secure by design, highly available, and production-ready.`,
+  about: `AI Full-Stack and DevSecOps engineer architecting resilient web applications and automated cloud infrastructure. Core foundation spans zero-trust CI/CD pipelines, Kubernetes container orchestration, AWS cloud systems, and generative AI copilots. Active CNCF contributor building secure, production-ready systems with verified telemetry.`,
   stats: [
     { label: "Public Repositories", value: "38+", change: "Live from GitHub" },
     { label: "Git Commits & Contributions", value: "350+", change: "+45% this year" },

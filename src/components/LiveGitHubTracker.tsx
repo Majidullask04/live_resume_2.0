@@ -85,30 +85,27 @@ export const LiveGitHubTracker: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="w-full relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-neutral-900/90 via-[#0d0d0d]/90 to-neutral-950/90 border border-amber-500/30 shadow-[0_0_40px_rgba(245,158,11,0.08)] backdrop-blur-xl overflow-hidden group"
+      className="w-full relative p-6 sm:p-8 rounded-card bg-paper-2 border border-rule overflow-hidden group"
     >
-      {/* Ambient background glow */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 group-hover:bg-amber-500/15 transition-all duration-700" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
 
       {/* Header bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-800/80 relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-rule relative z-10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-inner">
+          <div className="w-10 h-10 rounded-card bg-accent/10 border border-accent/40 flex items-center justify-center text-accent">
             <Github size={22} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-medium text-ink tracking-tight flex items-center gap-2">
                 Live GitHub Activity Stream
               </h3>
-              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-semibold animate-pulse">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                LIVE SYNC
+              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success/15 border border-success/30 text-success text-[11px] font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-success"></span>
+                Live sync
               </span>
             </div>
-            <p className="text-xs text-neutral-400 font-mono">
-              Direct telemetry from <span className="text-amber-400">@Majidullask04</span>
+            <p className="text-xs text-ink-2 font-body">
+              Direct telemetry from <span className="text-accent">@Majidullask04</span>
             </p>
           </div>
         </div>
@@ -117,9 +114,9 @@ export const LiveGitHubTracker: React.FC = () => {
           <button
             onClick={handleManualRefresh}
             title="Refresh Live GitHub Telemetry"
-            className="px-3 py-1.5 rounded-xl bg-neutral-900/80 hover:bg-neutral-800 border border-neutral-800 hover:border-amber-500/40 text-neutral-300 hover:text-white text-xs font-mono flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-3 min-h-[44px] rounded-xl bg-paper border border-rule hover:border-accent/40 text-ink-2 hover:text-ink text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <RefreshCw size={13} className={isLoading ? "animate-spin text-amber-400" : ""} />
+            <RefreshCw size={13} className={isLoading ? "animate-spin text-accent" : ""} />
             <span>{isRefreshed ? "Updated!" : "Sync"}</span>
           </button>
 
@@ -128,7 +125,7 @@ export const LiveGitHubTracker: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             onClick={() => sound.playPop()}
-            className="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold text-xs font-mono flex items-center gap-1.5 transition-all shadow-md shadow-amber-500/20 active:scale-95"
+            className="px-4 py-1.5 rounded-xl bg-accent hover:bg-accent-hi text-accent-ink font-medium text-xs font-medium flex items-center gap-1.5 transition-colors shadow-md shadow-accent/20 active:scale-95"
           >
             <span>Visit Profile</span>
             <ExternalLink size={12} />
@@ -137,51 +134,49 @@ export const LiveGitHubTracker: React.FC = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 my-6 relative z-10 font-mono">
-        <div className="p-4 rounded-2xl bg-neutral-950/60 border border-neutral-800/80 flex flex-col">
-          <span className="text-2xl sm:text-3xl font-bold text-amber-400">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 my-6 relative z-10 font-body">
+        <div className="p-4 rounded-2xl bg-paper border border-rule flex flex-col">
+          <span className="text-2xl sm:text-3xl font-medium text-accent">
             {profile ? profile.public_repos : "38"}
           </span>
-          <span className="text-[11px] text-neutral-400 uppercase tracking-wider mt-1">Public Repos</span>
+          <span className="text-[11px] text-ink-2 mt-1">Public Repos</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-neutral-950/60 border border-neutral-800/80 flex flex-col">
-          <span className="text-2xl sm:text-3xl font-bold text-emerald-400">350+</span>
-          <span className="text-[11px] text-neutral-400 uppercase tracking-wider mt-1">Commits & PRs</span>
+        <div className="p-4 rounded-2xl bg-paper border border-rule flex flex-col">
+          <span className="text-2xl sm:text-3xl font-medium text-ink">350+</span>
+          <span className="text-[11px] text-ink-2 mt-1">Commits &amp; PRs</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-neutral-950/60 border border-neutral-800/80 flex flex-col">
-          <span className="text-2xl sm:text-3xl font-bold text-cyan-400">
-            {profile ? profile.followers : "7"}
-          </span>
-          <span className="text-[11px] text-neutral-400 uppercase tracking-wider mt-1">Followers</span>
+        <div className="p-4 rounded-2xl bg-paper border border-rule flex flex-col">
+          <span className="text-2xl sm:text-3xl font-medium text-ink">{profile ? profile.followers : "7"}</span>
+          <span className="text-[11px] text-ink-2 mt-1">Followers</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-neutral-950/60 border border-neutral-800/80 flex flex-col">
-          <span className="text-2xl sm:text-3xl font-bold text-white">100%</span>
-          <span className="text-[11px] text-neutral-400 uppercase tracking-wider mt-1">Open Source Rate</span>
+        <div className="p-4 rounded-2xl bg-paper border border-rule flex flex-col">
+          <span className="text-2xl sm:text-3xl font-medium text-ink">100%</span>
+          <span className="text-[11px] text-ink-2 mt-1">Open Source Rate</span>
         </div>
       </div>
 
       {/* Latest Activity Ticker */}
-      <div className="p-4 rounded-2xl bg-neutral-950/80 border border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10 text-xs">
+      <div className="p-4 rounded-2xl bg-paper border border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-10 text-xs">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent shrink-0">
             <GitCommit size={16} />
           </div>
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-neutral-500 block">
+            <span className="text-[11px] text-ink-2 block">
               Latest Live Activity ({timeAgo(latestEvent?.created_at)})
             </span>
-            <span className="text-neutral-200 font-medium font-sans">
+            <span className="text-ink font-medium">
               {formatEventText(latestEvent)}
             </span>
           </div>
         </div>
 
-        <div className="text-[11px] font-mono text-neutral-400 flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
-          <Sparkles size={12} className="text-amber-400" />
-          <span>Active on <strong>student-os</strong> & <strong>K8s</strong></span>
+        <div className="text-[11px] text-ink-2 flex items-center gap-1.5 shrink-0 self-end sm:self-auto">
+          <Sparkles size={12} className="text-accent" />
+          <span>Active on <strong>student-os</strong> &amp; <strong>K8s</strong></span>
         </div>
       </div>
     </motion.div>
