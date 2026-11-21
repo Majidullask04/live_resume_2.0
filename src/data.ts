@@ -21,78 +21,23 @@ export interface Project {
   securityControls?: string[];
 }
 
-export interface AIKnowledgeItem {
-  keywords: string[];
-  question: string;
-  answer: string;
-  category: string;
-}
-
 export const DATA = {
   name: "Majidulla SK",
   title: "AI Full-Stack Engineer | DevOps & Cloud Specialist",
-  tagline: "Engineering resilient full-stack systems, automated DevSecOps pipelines, and intelligent AI-driven applications.",
   email: "majidullask04@gmail.com",
   phone: "+91 62944 12062",
   phoneRaw: "6294412062",
   location: "Hyderabad, Telangana, India",
-  status: "Available for Full-Time Roles & High-Impact Internships",
-  availability: "Open to AI Full-Stack, Backend, Cloud & DevSecOps Opportunities",
-  yearsOfExperience: "2+ Years Hands-on",
-  githubUsername: "Majidullask04",
-  bio: "AI Engineer | LLMs • RAG • AI Agents • FastAPI | DevOps • CI/CD • Kubernetes • Open Source",
-  about: `AI Full-Stack and DevSecOps engineer architecting resilient web applications and automated cloud infrastructure. Core foundation spans zero-trust CI/CD pipelines, Kubernetes container orchestration, AWS cloud systems, and generative AI copilots. Active CNCF contributor building secure, production-ready systems with verified telemetry.`,
-  stats: [
-    { label: "Public Repositories", value: "38+", change: "Live from GitHub" },
-    { label: "Git Commits & Contributions", value: "350+", change: "+45% this year" },
-    { label: "CI/CD Deployment Speedup", value: "90%", change: "Automated pipelines" },
-    { label: "Cloud & DevSecOps", value: "AWS & K8s", change: "Production grade" },
-  ],
-  services: [
-    {
-      title: "AI Full-Stack & Intelligent Systems",
-      subtitle: "React, Node.js, TypeScript, Python, FastAPI & LLM Agents",
-      description: "Crafting end-to-end intelligent web applications. Building type-safe React/Vite frontends, high-performance Node/Express/FastAPI backends, and integrating Machine Learning models, vector search, and Gemini/OpenAI APIs for real-world automated workflows.",
-      skills: ["React", "TypeScript", "Node.js", "Express.js", "MongoDB", "Python", "FastAPI", "Gemini AI", "REST APIs", "AWS Amplify"]
-    },
-    {
-      title: "CI/CD & DevSecOps Engineering",
-      subtitle: "Automating Zero-Trust Delivery",
-      description: "Designing multi-stage declarative CI/CD pipelines in Jenkins and GitHub Actions. Integrated Gitleaks for secrets auditing, SonarQube for static analysis Quality Gates, Trivy for filesystem and container CVE scanning, and push hardened images with automated Docker Hub tags.",
-      skills: ["Jenkins", "GitHub Actions", "SonarQube", "Trivy", "Gitleaks", "Bash", "Docker Hub", "Security Gates"]
-    },
-    {
-      title: "Container Orchestration & Service Mesh",
-      subtitle: "Kubernetes, Docker, Helm & Istio",
-      description: "Deploying and managing containerized microservices on Kubernetes (K3s & AWS EKS). Deep experience writing Deployment, Service, and Ingress manifests, managing cluster state, configuring Istio Service Mesh with mTLS, and automating deployments with Argo CD GitOps.",
-      skills: ["Docker", "Kubernetes", "K3s", "AWS EKS", "Helm", "Argo CD", "Istio", "gRPC"]
-    },
-    {
-      title: "Cloud Infrastructure (AWS & IaC)",
-      subtitle: "Architecting Cloud Solutions with Terraform",
-      description: "Architecting and provisioning secure cloud environments on AWS. Hands-on expertise with EC2, IAM, VPC, S3, CloudFront, EKS, ECR, CloudWatch, and AWS Amplify. Writing declarative Terraform IaC for reproducible multi-tier infrastructure.",
-      skills: ["AWS EC2", "S3", "IAM", "VPC", "CloudFront", "EKS", "Terraform", "Nginx", "SSL/TLS"]
-    },
-    {
-      title: "Observability & SRE Stack",
-      subtitle: "Monitoring, Alerting & Distributed Telemetry",
-      description: "Designing comprehensive monitoring, metrics scraping, and logging stacks for Kubernetes workloads using Prometheus, Grafana dashboards with custom alerting rules, and Loki for centralized log aggregation.",
-      skills: ["Prometheus", "Grafana", "Loki", "CloudWatch", "Distributed Tracing", "SRE Best Practices"]
-    },
-    {
-      title: "Linux Systems & Automation",
-      subtitle: "Kernel-level Debugging & Scripting",
-      description: "Linux is my native operating environment. I write automation scripts in Bash and Python to streamline operations, manage systemd daemons, configure Nginx load balancing, and troubleshoot network/system performance.",
-      skills: ["Linux (Ubuntu)", "Bash Scripting", "Python", "Nginx", "Systemd", "Networking", "gRPC"]
-    }
-  ],
+  status: "Available for full-time and internship roles",
+  availability: "Seeking AI, backend, cloud, and DevSecOps opportunities",
+  about: `AI full-stack and DevSecOps engineer building resilient applications and secure cloud infrastructure. Focus areas include zero-trust CI/CD, Kubernetes, AWS, generative AI, and observability.`,
   experience: [
     {
       role: "B.Tech in Computer Science and Engineering",
       company: "Brilliant Institute of Engineering and Technology (JNTUH)",
       period: "2023 - 2027",
       location: "Hyderabad, Telangana",
-      description: "CGPA: 7.5. Core coursework in Operating Systems, Computer Networks, Distributed Systems, Database Management Systems, Data Structures & Algorithms, and Software Engineering. Active technical speaker and open-source project mentor.",
+      description: "CGPA: 7.5. Coursework includes operating systems, computer networks, distributed systems, databases, data structures, and software engineering.",
       highlights: [
         "Specializing in Cloud Computing, Distributed Systems, and AI/ML applications",
         "Lead technical workshops on Git, Docker, and Linux administration for peer engineering students"
@@ -138,32 +83,24 @@ export const DATA = {
       award: "In Progress / Preparing",
       title: "AWS Certified Cloud Practitioner",
       event: "Amazon Web Services",
-      quote: "Validating foundational cloud architecture, security, compliance, and core AWS service expertise.",
-      meta: "Cloud Certification"
     },
     {
       id: "02",
       award: "In Progress / Preparing",
       title: "Certified Kubernetes Administrator (CKA)",
       event: "CNCF / Linux Foundation",
-      quote: "Demonstrating advanced hands-on capability in Kubernetes cluster installation, networking, storage, and troubleshooting.",
-      meta: "Container Certification"
     },
     {
       id: "03",
       award: "In Progress / Preparing",
       title: "HashiCorp Certified: Terraform Associate",
       event: "HashiCorp",
-      quote: "Validating Infrastructure as Code (IaC) principles, state management, and multi-cloud Terraform configuration.",
-      meta: "IaC Certification"
     },
     {
       id: "04",
       award: "Completed & Recognized",
       title: "LFX Open Source Mentorship Program",
       event: "Linux Foundation & CNCF",
-      quote: "Successfully completed program tasks contributing to cloud-native open source ecosystems.",
-      meta: "Open Source Recognition"
     }
   ],
   projects: [
@@ -424,60 +361,6 @@ export const DATA = {
   ],
   links: {
     github: "https://github.com/Majidullask04",
-    linkedin: "https://www.linkedin.com/in/majidulla-sk-1190a2286",
-    twitter: "https://x.com/majidulla_sk",
-    email: "majidullask04@gmail.com",
-    phone: "+91 62944 12062",
-    phoneRaw: "6294412062"
+    linkedin: "https://www.linkedin.com/in/majidulla-sk-1190a2286"
   },
-  aiKnowledgeBase: [
-    {
-      keywords: ["who", "about", "introduce", "background", "summary", "elevator pitch"],
-      question: "Who is Majidulla SK and what is his background?",
-      category: "Overview",
-      answer: "Majidulla SK is an AI Full-Stack Engineer and Cloud DevSecOps Specialist based in Hyderabad, India. He builds production-grade full-stack web applications with React, TypeScript, Node.js, Express, and MongoDB, while integrating AI/ML workflows and automating zero-trust cloud infrastructure on AWS and Kubernetes. He has 38+ public repositories on GitHub (@Majidullask04) and is an active CNCF / LFX open-source contributor."
-    },
-    {
-      keywords: ["hire", "why hire", "strengths", "value", "special"],
-      question: "Why should a company hire Majidulla SK?",
-      category: "Hiring",
-      answer: "Majid offers a rare and powerful combination: end-to-end Full-Stack development capabilities paired with deep, hands-on DevSecOps & Cloud Engineering. He doesn't just write frontend/backend code—he architectures the CI/CD pipelines, containerizes microservices, implements security scanning (SonarQube, Trivy, Gitleaks), and orchestrates Kubernetes clusters with GitOps. He saves teams hundreds of hours of deployment overhead and delivers resilient, secure software."
-    },
-    {
-      keywords: ["phone", "call", "whatsapp", "mobile", "number", "tel"],
-      question: "What is Majidulla SK's phone number and WhatsApp?",
-      category: "Contact",
-      answer: "You can reach Majid directly by phone or WhatsApp at **+91 62944 12062** (6294412062) or email him at **majidullask04@gmail.com**."
-    },
-    {
-      keywords: ["student-os", "student os", "amplify", "latest project"],
-      question: "What is the 'student-os' project?",
-      category: "Projects",
-      answer: "'student-os' is Majid's flagship student productivity and academic operating system built with TypeScript, React, and deployed on AWS Amplify (live at https://majid-1.d1kytdzlw5ibag.amplifyapp.com). It provides intelligent scheduling, assignment tracking, and real-time student analytics."
-    },
-    {
-      keywords: ["devsecops", "pipeline", "security", "jenkins", "trivy", "sonarqube", "gitleaks"],
-      question: "How does Majid approach DevSecOps and CI/CD pipelines?",
-      category: "DevSecOps",
-      answer: "Majid implements zero-trust automated pipelines. In his flagship '3-Tier-DevSecOps-Mega-Project', he designed a Jenkins declarative pipeline that auto-discovers modified microservices, enforces Gitleaks secrets scanning, validates SonarQube Quality Gates, runs Trivy vulnerability scans on filesystems & container images, tags images with commit SHAs, and deploys to Kubernetes via Argo CD GitOps."
-    },
-    {
-      keywords: ["kubernetes", "k8s", "k3s", "docker", "istio", "containers", "orchestration"],
-      question: "What is Majid's experience with Kubernetes and Containers?",
-      category: "Cloud & K8s",
-      answer: "Majid has hands-on experience deploying microservices on both lightweight K3s and AWS EKS. He configures Deployment manifests, Ingress controllers, Helm charts, and Istio Service Mesh for mutual TLS (mTLS), canary deployments, and distributed telemetry. He is currently preparing for the Certified Kubernetes Administrator (CKA) certification."
-    },
-    {
-      keywords: ["full-stack", "fullstack", "frontend", "backend", "react", "node", "typescript", "api"],
-      question: "What are Majid's Full-Stack and Backend capabilities?",
-      category: "Full-Stack",
-      answer: "Majid builds fast, type-safe SPAs with React, TypeScript, and TailwindCSS/Vite. On the backend, he creates scalable RESTful APIs with Node.js/Express and Python/FastAPI, utilizing MongoDB and MySQL for data persistence. He has shipped projects like student-os, career-ops, and Expense-tracker."
-    },
-    {
-      keywords: ["contact", "email", "reach", "hire", "availability", "location"],
-      question: "How can I contact Majid, and what is his availability?",
-      category: "Contact",
-      answer: "Majid is based in Hyderabad, Telangana, India and is available for Full-Time AI Full-Stack, Backend, DevSecOps, and Cloud Engineering roles as well as high-impact internships. You can call or WhatsApp him at **+91 62944 12062**, email **majidullask04@gmail.com**, connect on LinkedIn (majidulla-sk-1190a2286), or check his 38+ GitHub repos (@Majidullask04)."
-    }
-  ]
 };

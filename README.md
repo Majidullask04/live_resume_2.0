@@ -1,55 +1,28 @@
-# Majidulla SK | Live Interactive Resume 2.0 ⚡
+# Majidulla SK Live Resume
 
-Welcome to the interactive live resume repository for **Majidulla SK** — **AI Full-Stack Engineer & Cloud DevSecOps Specialist**.
+A recruiter-first resume for AI full-stack engineering, cloud platforms, and DevSecOps.
+Review experience, projects, technical skills, education, credentials, and direct contact links.
 
-This next-generation portfolio showcases engineering projects, zero-trust DevSecOps architectures, cloud infrastructure, and full-stack capabilities with dynamic interactive dialogues.
+Live site: [https://live-resume-2-0.vercel.app](https://live-resume-2-0.vercel.app)
 
----
+## Architecture
 
-## 🌟 Interactive Features & Dialogues
+The site is a single-page React and TypeScript application built with Vite. Resume content is maintained in `src/data.ts`; reusable dialogs provide project architecture details, resume preview, section navigation, and contact links. Styling uses the Vantage OKLCH tokens in `src/tokens.css` and shared base rules in `src/base.css`. The production PDF is served from `public/resume.pdf`.
 
-- 🤖 **AI Resume Copilot & Recruiter Chat Dialogue:** Live candidate intelligence copilot answering questions about tech stack, pipelines, architecture decisions, and availability.
-- 🏗️ **System Architecture Inspection Dialogue:** Deep-dive modal for each project with step-by-step pipeline flows, security controls (Gitleaks, SonarQube, Trivy), and performance metrics.
-- ⌨️ **`Cmd+K` / `Ctrl+K` Command Palette:** Instant developer HUD for section navigation, skill lookup, and quick triggers.
-- ✉️ **Interactive Contact & Proposal Dialogue:** Role purpose selector, live email draft composer, and direct connection channels.
-- 📄 **ATS Resume Viewer & Export:** Clean single-column ATS formatted preview with direct PDF printing and Markdown clipboard export.
-- 🔊 **Synthesized Web Audio Feedback:** Minimalist, zero-external-dependency audio feedback for tactile UI interactions.
+## Local development
 
----
-
-## 🛠️ Technical Stack & Expertise
-
-- **Full-Stack & AI:** React, TypeScript, Node.js, Express, FastAPI, Python, MongoDB, Gemini AI API, TailwindCSS
-- **CI/CD & DevSecOps:** Jenkins Declarative Pipelines, GitHub Actions, SonarQube Quality Gates, Trivy CVE Scanning, Gitleaks, Argo CD GitOps
-- **Cloud & Orchestration:** AWS (EC2, S3, IAM, VPC, EKS), Kubernetes (K3s & EKS), Docker, Helm, Istio Service Mesh (mTLS), gRPC
-- **Observability & SRE:** Prometheus, Grafana, Loki, Distributed Tracing
-
----
-
-## 🚀 Local Development
-
-```bash
-# Clone the repository
-git clone https://github.com/Majidullask04/live_resume_2.0.git
-
-# Navigate to directory
-cd live_resume_2.0
-
-# Install dependencies
-npm install
-
-# Start local development server
+```sh
+npm ci
 npm run dev
-
-# Build for production
+npm run lint
+npm test
 npm run build
+npm run preview
 ```
 
----
+## Contact
 
-## 🔗 Connect with Majidulla SK
-
-- **Email:** [majidullask04@gmail.com](mailto:majidullask04@gmail.com)
-- **GitHub:** [https://github.com/Majidullask04](https://github.com/Majidullask04)
-- **LinkedIn:** [https://www.linkedin.com/in/majidulla-sk-1190a2286](https://www.linkedin.com/in/majidulla-sk-1190a2286)
-- **X / Twitter:** [https://x.com/majidulla_sk](https://x.com/majidulla_sk)
+- Email: [majidullask04@gmail.com](mailto:majidullask04@gmail.com)
+- Phone: [+91 62944 12062](tel:6294412062)
+- GitHub: [github.com/Majidullask04](https://github.com/Majidullask04)
+- LinkedIn: [linkedin.com/in/majidulla-sk-1190a2286](https://www.linkedin.com/in/majidulla-sk-1190a2286)
