@@ -167,6 +167,108 @@ export const DATA = {
       challenges: "Implementing smooth mobile touch interactions and instantaneous cart state synchronization during high-velocity menu browsing."
     },
     {
+      id: "13",
+      title: "MR Electric Works",
+      category: "Full-Stack & AI",
+      description: "Production-grade offer-letter generation platform for MR. ELECTRICAL WORKS. FastAPI backend with JWT + CSRF hardening, WeasyPrint A4 PDF rendering, and a Next.js staff/candidate portal with a 5-step offer builder.",
+      tools: ["FastAPI", "Next.js", "PostgreSQL", "WeasyPrint", "Alembic", "React", "TypeScript"],
+      linkText: "GitHub Repo",
+      linkUrl: "https://github.com/Majidullask04/MR-Electrical-Works",
+      featured: true,
+      architectureSummary: "Split monorepo: FastAPI (apps/api) with Pydantic validation, JWT session auth, double-submit CSRF protection and templated PDF generation; Next.js (apps/web) staff console and tokenized public candidate portal.",
+      architectureFlow: [
+        "HR builds an offer in the 5-step builder with training/increment policy",
+        "API validates via Pydantic schemas and persists typed Offer + revisions",
+        "WeasyPrint renders the A4 PDF letter in the offer template",
+        "Candidate portal at /offer/[token] shows a live 3-stage compensation timeline",
+        "Acceptance records typed-name, signature, consent and audit metadata"
+      ],
+      highlights: [
+        "Frozen policy snapshots so later default changes never alter issued letters",
+        "JWT token_version revocation, CSP frame-ancestors and body-size limits",
+        "SHA-256 integrity fingerprint on every stored PDF, verifiable on /verify"
+      ],
+      securityControls: ["JWT + CSRF", "Pydantic Validation", "WeasyPrint Sandboxed Templates"]
+    },
+    {
+      id: "14",
+      title: "Attendance Checker",
+      category: "Full-Stack & AI",
+      description: "Zoho-integrated workforce attendance system with 30-second HMAC QR tokens, GPS geofencing, and a 5-stage face/liveness engine. Handles regularization/permission/on-duty workflow approvals and monthly muster payroll export.",
+      tools: ["Node.js", "Express", "React", "PostgreSQL", "OpenCV", "Zoho API", "TypeScript"],
+      linkText: "GitHub Repo",
+      linkUrl: "https://github.com/Majidullask04/attendance-checker",
+      featured: true,
+      architectureSummary: "Backend issues signed QR tokens valid for 30s; check-in validates token + GPS distance from geofence, dedupes via cooldown, and runs a staged face/liveness pipeline before committing attendance.",
+      architectureFlow: [
+        "Employee scans the live QR-hashed token at an in-site terminal",
+        "API verifies HMAC token, IP and GPS within the site geofence",
+        "Liveness engine runs eye-blink/head-pose checks on the captured frame",
+        "Attendance row is written with cooldown and sequence enforcement",
+        "Monthly muster roll renders P/HD/OD/REG/A with CSV payroll export"
+      ],
+      highlights: [
+        "Real device geolocation with Haversine distance to site fences",
+        "Staged liveness prevents spoofed selfies",
+        "Full workflow approvals for regularization, permission and on-duty"
+      ],
+      securityControls: ["HMAC QR Tokens", "Geofence Check", "Liveness Pipeline"]
+    },
+    {
+      id: "15",
+      title: "Agentic Space Explorer",
+      category: "Full-Stack & AI",
+      description: "A continuous multi-scale 3D cosmic journey from the user's Earth location to the observable universe, piloted by an AI astrogation agent with tool-calling and a deterministic offline fallback.",
+      tools: ["React", "TypeScript", "Three.js", "GSAP", "Vite", "OpenAI-compatible"],
+      linkText: "GitHub Repo",
+      linkUrl: "https://github.com/Majidullask04/space-explore-agent",
+      liveUrl: "https://space-explore-agent.vercel.app",
+      featured: true,
+      architectureSummary: "Floating-origin multi-regime logarithmic scale manager crosses 6 spatial scales (Earth map to observable universe) with GSAP camera splines and opacity crossfades, avoiding float32 jitter.",
+      architectureFlow: [
+        "Geolocation pins the user's exact Earth position",
+        "Agent routes natural-language intent to client-executed flight tools",
+        "Scale controller crossfades regimes (orbit, solar system, galaxy, universe)",
+        "Keplerian elements drive real-time planetary positions",
+        "Mission tours chain multiple narrated waypoints"
+      ],
+      highlights: [
+        "6 linked spatial scales across ~27 orders of magnitude",
+        "Tool-calling astrogation agent with zero-key local fallback",
+        "Procedural shaders and instanced geometry at 60fps"
+      ],
+      securityControls: ["No hotlinked assets", "Graceful WebGL fallback"]
+    },
+    {
+      id: "16",
+      title: "KinoAI",
+      category: "Applied AI",
+      description: "Applied AI project exploring LLM-based workflows and media intelligence tooling, built around structured prompt pipelines and tool-calling agent patterns.",
+      tools: ["Python", "OpenAI / LLM APIs", "TypeScript", "React", "FastAPI"],
+      linkText: "GitHub Repo",
+      linkUrl: "https://github.com/Majidullask04/KinoAI",
+      featured: true,
+      highlights: [
+        "LLM-powered pipeline with structured output contracts",
+        "Tool-calling agents for multi-step tasks"
+      ]
+    },
+    {
+      id: "17",
+      title: "ExamID Pro",
+      category: "Applied AI",
+      description: "Examination identity & integrity tool using liveness and face verification to validate candidates before an assessment, with an audit trail of verification events.",
+      tools: ["Python", "OpenCV", "React", "PostgreSQL", "FastAPI"],
+      linkText: "GitHub Repo",
+      linkUrl: "https://github.com/Majidullask04/ExamID-Pro",
+      featured: true,
+      highlights: [
+        "Staged liveness before identity confirmation",
+        "Immutable verification audit log"
+      ],
+      securityControls: ["Liveness Check", "Audit Trail"]
+    },
+    {
       id: "03",
       title: "3-Tier-DevSecOps-Mega-Project",
       category: "DevSecOps & Cloud",
